@@ -1,0 +1,279 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f6f2;
+  --panel: #ffffff;
+  --ink: #20231f;
+  --muted: #64695f;
+  --line: #d9ddd2;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --tag-bg: #eef3ea;
+  --warning: #9f4d0b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", "Noto Sans KR", Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.app-shell {
+  width: min(1180px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 28px 0 42px;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: 20px;
+  align-items: end;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  background:
+    linear-gradient(135deg, transparent 46%, #f0c75e 47% 55%, transparent 56%),
+    linear-gradient(135deg, #0f766e 0 50%, #172554 50% 100%);
+}
+
+h1 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.brand p,
+.summary-row p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 150px minmax(180px, 1fr) 96px 92px 142px;
+  gap: 10px;
+  align-items: end;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+label span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+select,
+input,
+button {
+  height: 42px;
+  border-radius: 6px;
+  font: inherit;
+}
+
+select,
+input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  padding: 0 11px;
+}
+
+button,
+.open-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.open-link:hover {
+  background: var(--accent-dark);
+}
+
+.secondary-button {
+  background: #273142;
+}
+
+.secondary-button:hover {
+  background: #111827;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 54px;
+  padding: 0 2px;
+}
+
+.summary-row strong {
+  font-size: 28px;
+}
+
+.notice-list {
+  display: grid;
+  gap: 10px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+}
+
+.pagination button {
+  width: 84px;
+}
+
+.pagination button:disabled,
+button:disabled {
+  background: #a9b0a5;
+  cursor: not-allowed;
+}
+
+#page-status {
+  min-width: 72px;
+  color: var(--muted);
+  font-weight: 800;
+  text-align: center;
+}
+
+.notice-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 76px;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.notice-main {
+  min-width: 0;
+}
+
+.notice-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.deadline.is-soon {
+  color: var(--warning);
+}
+
+.notice-card h2 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.summary {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tag {
+  max-width: 100%;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: #315143;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.open-link {
+  width: 64px;
+  height: 38px;
+  border-radius: 6px;
+}
+
+.empty-state {
+  padding: 36px 18px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 820px) {
+  .app-shell {
+    width: min(100vw - 20px, 680px);
+    padding-top: 14px;
+  }
+
+  .toolbar,
+  .controls,
+  .notice-card {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 2px;
+  }
+
+  .open-link {
+    width: 100%;
+  }
+
+  .pagination button {
+    width: 96px;
+  }
+}

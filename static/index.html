@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Art Opportunity Crawler</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="toolbar" aria-label="검색 조건">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>Art Opportunity Crawler</h1>
+            <p>모집 공고 수집과 엑셀 정리</p>
+          </div>
+        </div>
+
+        <form id="search-form" class="controls">
+          <label>
+            <span>소스</span>
+            <select id="source-select" name="source"></select>
+          </label>
+          <label class="keyword-field">
+            <span>키워드</span>
+            <input id="keyword-input" name="keyword" value="모집" autocomplete="off" />
+          </label>
+          <label>
+            <span>페이지당</span>
+            <select id="limit-select" name="limit">
+              <option value="10">10</option>
+              <option value="20" selected>20</option>
+              <option value="50">50</option>
+            </select>
+          </label>
+          <button type="submit">검색</button>
+          <button id="download-button" type="button" class="secondary-button">엑셀 다운로드</button>
+        </form>
+      </section>
+
+      <section class="summary-row" aria-live="polite">
+        <div>
+          <strong id="result-count">0</strong>
+          <span>건</span>
+        </div>
+        <p id="status-text">검색 조건을 불러오는 중입니다.</p>
+      </section>
+
+      <section id="notice-list" class="notice-list" aria-label="공고 목록"></section>
+
+      <nav class="pagination" aria-label="페이지 이동">
+        <button id="prev-page" type="button" class="secondary-button">이전</button>
+        <span id="page-status">1 / 1</span>
+        <button id="next-page" type="button" class="secondary-button">다음</button>
+      </nav>
+    </main>
+
+    <template id="notice-template">
+      <article class="notice-card">
+        <div class="notice-main">
+          <div class="notice-meta">
+            <span class="source-name"></span>
+            <span class="deadline"></span>
+          </div>
+          <h2></h2>
+          <p class="summary"></p>
+          <div class="tags"></div>
+        </div>
+        <a class="open-link" target="_blank" rel="noreferrer">열기</a>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
